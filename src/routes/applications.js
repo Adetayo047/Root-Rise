@@ -2,7 +2,7 @@ import * as store from '../lib/store.js';
 import { verifyTransaction, isSuccessfulPayment } from '../lib/paystack.js';
 import { notifyNewPaidApplication, notifyTransferClaim } from '../lib/mailer.js';
 import { json, readJson } from '../lib/http.js';
-import { SCHOOL_LABELS, REGISTRATION_FEE_KOBO } from '../config.js';
+import { SCHOOL_LABELS, REGISTRATION_FEE_KOBO, APPLICATION_DEADLINE, APPLICATIONS_CLOSE_AT } from '../config.js';
 
 const VERIFY_PATH = /^\/api\/applications\/([^/]+)\/verify$/;
 const TRANSFER_PATH = /^\/api\/applications\/([^/]+)\/transfer$/;
@@ -39,6 +39,9 @@ function isValidEmail(email) {
 // reference, and record a "pending" application before handing the
 // reference to the browser to open the Paystack popup with.
 async function createApplication(request, env) {
+  if (Date.now() > Date.parse(APPLICATIONS_CLOSE_AT)) {
+    return json({ ok: false, errors: [`Applications for this cohort closed on ${APPLICATION_DEADLINE}.`] }, 403);
+  }
   const { name, email, phone, age, craft, scholarshipOptIn, statement } = await readJson(request);
 
   const errors = [];

@@ -2,6 +2,9 @@
 // the Worker (which charges the fee). Change a value here, then redeploy.
 export const COHORT = '2026/2027';
 export const APPLICATION_DEADLINE = '1st February 2027';
+// The moment the form stops taking new applications (end of the day above,
+// Lagos time). Candidates who applied before it can still pay afterwards.
+export const APPLICATIONS_CLOSE_AT = '2027-02-01T23:59:59+01:00';
 export const RESUMPTION_DATE = '27th February 2027';
 export const REGISTRATION_FEE_NAIRA = 25000;
 export const REGISTRATION_FEE_KOBO = REGISTRATION_FEE_NAIRA * 100;

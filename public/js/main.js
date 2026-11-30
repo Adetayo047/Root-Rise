@@ -1,3 +1,18 @@
+// After the deadline the page swaps the form for a "closed" notice. The
+// server refuses new applications too, so this is just the friendly part.
+(function () {
+  const section = document.getElementById('admissions-form');
+  const closeAt = section && Date.parse(section.dataset.closeAt);
+  if (!closeAt || Date.now() <= closeAt) return;
+  document.getElementById('candidate-application-form').classList.add('hidden');
+  const notice = document.getElementById('applications-closed-notice');
+  notice.classList.remove('hidden');
+  notice.classList.add('flex');
+  document.querySelectorAll('[data-admissions-status]').forEach((el) => {
+    el.textContent = el.textContent.replace('Admissions Open', 'Admissions Closed');
+  });
+})();
+
 (function () {
   const form = document.getElementById('candidate-application-form');
   if (!form) return;

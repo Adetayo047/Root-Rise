@@ -1,4 +1,4 @@
-<section class="w-full py-space-3xl bg-surface-container-lowest" id="admissions-form">
+<section class="w-full py-space-3xl bg-surface-container-lowest" data-close-at="<%= applicationsCloseAt %>" id="admissions-form">
   <div class="max-w-7xl mx-auto px-margin-page">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
       <div class="lg:col-span-5 flex flex-col gap-space-md">
@@ -110,6 +110,15 @@
             </button>
           </div>
         </form>
+
+        <div class="hidden flex-col items-center text-center gap-space-sm p-space-lg" id="applications-closed-notice">
+          <span class="material-symbols-outlined text-secondary text-[40px]">event_busy</span>
+          <h3 class="font-headline-sm text-headline-sm text-primary">Applications Have Closed</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Applications for the <%= cohort %> cohort closed on <%= applicationDeadline %>. Message us on WhatsApp to hear when the next intake opens.</p>
+          <a class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors" href="https://wa.me/<%= whatsappNumber %>?text=<%= encodeURIComponent('Hello, please let me know when the next Root & Rise intake opens.') %>" rel="noopener noreferrer" target="_blank">
+            <span class="material-symbols-outlined text-[18px]">chat</span> Ask About the Next Intake
+          </a>
+        </div>
 
         <!-- Step 2: payment. Shown once the application has been saved. -->
         <div class="hidden flex-col gap-space-md" id="payment-step">

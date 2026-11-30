@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between flex-wrap gap-space-sm mb-space-lg">
       <div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs bg-primary-container text-on-primary rounded-full shadow-sm">
         <span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed animate-pulse"></span>
-        <span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary-fixed"><%= cohort %> Cohort Admissions Open</span>
+        <span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary-fixed"><span data-admissions-status><%= cohort %> Cohort Admissions Open</span></span>
       </div>
       <div class="flex flex-wrap items-center gap-x-space-md gap-y-space-2xs font-label-md text-label-md text-secondary">
         <span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[18px]">event_busy</span><span class="font-title-md">Applications close: <%= applicationDeadline %></span></span>

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ejs from 'ejs';
-import { COHORT, APPLICATION_DEADLINE, RESUMPTION_DATE, REGISTRATION_FEE_NAIRA, CRAFT_LABELS, ADMISSION_STAGES, SCHOOLS, BANK_TRANSFER, WHATSAPP_NUMBER } from '../src/config.js';
+import { COHORT, APPLICATION_DEADLINE, APPLICATIONS_CLOSE_AT, RESUMPTION_DATE, REGISTRATION_FEE_NAIRA, CRAFT_LABELS, ADMISSION_STAGES, SCHOOLS, BANK_TRANSFER, WHATSAPP_NUMBER } from '../src/config.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -17,6 +17,7 @@ fs.cpSync(path.join(root, 'public'), distDir, { recursive: true });
 const html = await ejs.renderFile(path.join(root, 'views', 'index.ejs'), {
   cohort: COHORT,
   applicationDeadline: APPLICATION_DEADLINE,
+  applicationsCloseAt: APPLICATIONS_CLOSE_AT,
   resumptionDate: RESUMPTION_DATE,
   registrationFee: `₦${REGISTRATION_FEE_NAIRA.toLocaleString('en-NG')}`,
   schools: SCHOOLS,
