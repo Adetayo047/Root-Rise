@@ -1,8 +1,9 @@
 // Shared by the build script (which bakes these into the static page) and
 // the Worker (which charges the fee). Change a value here, then redeploy.
 export const COHORT = '2026/2027';
-export const RESUMPTION_DATE = '28th September 2026';
-export const REGISTRATION_FEE_NAIRA = 20000;
+export const APPLICATION_DEADLINE = '1st February 2027';
+export const RESUMPTION_DATE = '27th February 2027';
+export const REGISTRATION_FEE_NAIRA = 25000;
 export const REGISTRATION_FEE_KOBO = REGISTRATION_FEE_NAIRA * 100;
 
 // Account candidates can pay the registration fee into directly (an OPay,

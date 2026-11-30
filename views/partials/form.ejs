@@ -45,7 +45,7 @@
         <div class="p-space-md bg-surface-container rounded-xl flex items-center gap-space-sm">
           <span class="material-symbols-outlined text-secondary text-[32px]">military_tech</span>
           <span class="font-body-sm text-body-sm text-on-surface-variant">
-            Applications are reviewed on a rolling basis — apply early to secure your place.
+            Applications close on <strong><%= applicationDeadline %></strong>. Resumption is <%= resumptionDate %>.
           </span>
         </div>
       </div>
@@ -54,7 +54,7 @@
           <div class="flex items-center justify-between pb-space-xs">
             <div>
               <h3 class="font-headline-sm text-headline-sm text-primary">Candidate Application Intake</h3>
-              <span class="font-caption text-caption text-on-surface-variant">Registration Fee: <%= registrationFee %> — submit your details first, then choose how to pay</span>
+              <span class="font-caption text-caption text-on-surface-variant">Registration Fee: <%= registrationFee %> · Applications close <%= applicationDeadline %></span>
             </div>
             <span class="font-label-caps text-label-caps px-space-xs py-space-3xs bg-secondary-fixed text-on-secondary-fixed rounded uppercase font-bold">Step 1 of 2</span>
           </div>

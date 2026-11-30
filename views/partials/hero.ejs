@@ -5,9 +5,9 @@
         <span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed animate-pulse"></span>
         <span class="font-label-caps text-label-caps uppercase tracking-widest text-secondary-fixed"><%= cohort %> Cohort Admissions Open</span>
       </div>
-      <div class="flex items-center gap-space-xs font-label-md text-label-md text-secondary">
-        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-        <span class="font-title-md">Resumption Date: <%= resumptionDate %></span>
+      <div class="flex flex-wrap items-center gap-x-space-md gap-y-space-2xs font-label-md text-label-md text-secondary">
+        <span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[18px]">event_busy</span><span class="font-title-md">Applications close: <%= applicationDeadline %></span></span>
+        <span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span class="font-title-md">Resumption: <%= resumptionDate %></span></span>
       </div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
